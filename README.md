@@ -28,16 +28,8 @@ These charts simplify deployment, configuration, and lifecycle management of OAI
 - [OAI-gNB-FHI72](./oai-5g-ran/oai-gnb-fhi-72/README.md)
 - [OAI-DU-FHI72](./oai-5g-ran/oai-du-fhi72-72/README.md)
 
-## RIC and xApps
+## RIC
 - [OAI-FLEXRIC](./oai-5g-ran/oai-flexric/README.md)
-- [OAI-XAPP](./oai-5g-ran/oai-xapp/README.md) (Ongoing)
-
-## Ray-Tracing Channel Emulator (Ongoing)
-
-The OAI Ray-Tracing Channel Emulator provides a near realistic radio propagation environment for simulating test environments.
-
-- To know more about OAI you can check: https://gitlab.eurecom.fr/oai/raytracing-channel-emulator 
-- [OAI-RAYTRACER](./oai-5g-ran/oai-raytracer/README.md)
 
 ## Tested Environment
 
@@ -45,8 +37,8 @@ The OAI Ray-Tracing Channel Emulator provides a near realistic radio propagation
 - Openshift: 4.17+
 - Helm: v3.14+
 
-## Pending 
+## Future release
 
-- Not tested vrtsim as radio for gNB and nr-ue
-- Not tested raytracer helm-charts
-- Not tested xApp helm-charts
+- vrtsim as radio for gNB and nr-ue
+- raytracer helm-charts
+- xApp helm-charts
