@@ -111,16 +111,18 @@ imagePullSecrets:
 | **multus.enabled** | `true` / `false` | Enable Multus (default: `false`) |
 | **multus.interfaces[].name** | `f1` / `n2` / `n3` | Logical interface name inside the container |
 | **multus.interfaces[].hostInterface** | String | Host network interface name |
-| **multus.interfaces[].ipAdd** | IPv4 | Static IP assigned to the interface |
+| **multus.interfaces[].ipAdd** | IPv4 | Static IP assigned to the interface or mention dhcp for dhcp |
 | **multus.interfaces[].netmask** | CIDR mask | Interface netmask |
 | **multus.interfaces[].defaultRoute** | IPv4 | Default route (optional) |
 | **multus.interfaces[].gateway** | IPv4 | Gateway for interface (optional) |
+| **multus.interfaces[].routes** | list [{}] | Routes to a subnet ex [{'dst': '','gw': ''}] (optional) |
 | **multus.interfaces[].mtu** | Integer | MTU for interface (optional) |
 | **multus.interfaces[].enabled** | `true` / `false` | Enable or disable interface |
 
-> 💡 **Tip:**  
-> If you do not have a gateway for Multus interfaces, leave `gateway` and `defaultRoute` empty.  
+>  ^=^r  **Tip:**
+> If you do not have a gateway for Multus interfaces, leave `gateway` and `defaultRoute` empty.
 > Incorrect gateway configuration can break pod networking and DNS resolution.
+> For DHCP addresses you need to the CNI plugin which provides DHCP addresses
 
 ---
 

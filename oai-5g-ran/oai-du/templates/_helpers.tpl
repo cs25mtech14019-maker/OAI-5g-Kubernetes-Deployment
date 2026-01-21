@@ -93,7 +93,7 @@ eth0
   {{- $n2 := "" -}}
   {{- $f1u := "" -}}
   {{- range $if := .Values.multus.interfaces }}
-    {{- if and (eq $if.name "f1c") $if.enabled }}{{- $f1c = $if.name -}}{{- end -}}
+    {{- if and (has $if.name (list "f1c" "f1")) $if.enabled }}{{- $f1c = $if.name -}}{{- end -}}
     {{- if and (eq $if.name "f1u") $if.enabled }}{{- $f1u = $if.name -}}{{- end -}}
   {{- end -}}
   {{- if $f1c -}}
@@ -120,7 +120,7 @@ eth0
   {{- $f1c := "" -}}
   {{- range $if := .Values.multus.interfaces }}
     {{- if and (eq $if.name "f1u") $if.enabled }}{{- $f1u = $if.name -}}{{- end -}}
-    {{- if and (eq $if.name "f1c") $if.enabled }}{{- $f1c = $if.name -}}{{- end -}}
+    {{- if and (has $if.name (list "f1c" "f1")) $if.enabled }}{{- $f1c = $if.name -}}{{- end -}}
   {{- end -}}
   {{- if $f1u -}}
 {{ $f1u }}

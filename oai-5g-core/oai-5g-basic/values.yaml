@@ -230,6 +230,7 @@ oai-smf:
   ## Only if you want to store all pcaps in persistent volume
   persistent:
     sharedvolume: false
+# if you don't want to use ims then just comment the config section
   config:
     imsHost: ims
   start:
@@ -255,6 +256,7 @@ oai-smf:
         gateway: "172.21.11.254"
         enabled: true
 ims:
+  enabled: true
   imagePullSecrets:
     - *secret
   imsUsers:
@@ -264,7 +266,6 @@ ims:
       context: users
       host: dynamic
       transport: tcp,udp
-
     - id: "001010000000101"
       fullname: harry
       hassip: yes

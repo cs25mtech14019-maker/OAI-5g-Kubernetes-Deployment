@@ -18,10 +18,14 @@ spec:
         "master": "{{ .hostInterface }}",
         "mode": "{{ default "bridge" .mode }}",
         "ipam": {
+          {{- if eq .ipAdd "dhcp" }}
+          "type": "dhcp"
+          {{- else }}
           "type": "static",
           "addresses": [
             { "address": "{{ .ipAdd }}/{{ .netmask }}" }
           ]
+          {{- end }}
           {{- if .routes }},
           "routes": {{ toJson .routes }}
           {{- end }}

@@ -118,6 +118,7 @@ securityContext:
  capabilities:
     add:
      - SYS_NICE
+     - IPC_LOCK
     drop:
      - ALL
 

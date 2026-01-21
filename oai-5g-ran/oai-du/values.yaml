@@ -22,16 +22,18 @@ serviceAccount:
 
 # ───────────────────────────────────────────────
 # Supported deployment modes:
-# 1. RF-Simulated du (RFsim):  
-#    - Only one interface required (F1) → use Kubernetes default (eth0).  
-# 2. Physical du with Ethernet-based USRP/RRU:  
-#    - Requires ruInterface for RU connection.  
+# 1. RF-Simulated du (RFsim):
+#    - Only one interface required (F1C/U) or use Kubernetes default (eth0).
+# 2. For E1 split (CU-CP/UP - DU) you can use dedicated F1C/F1U or just F1
 #    - F1C can still use eth0, or you can dedicate separate interface
 #    - F1U can still use eth0 or F1C interface or you can dedicate separate subnet
-# 3. There can be only one entry of defaultRoute
-# 4. Only Interface type macvlan and vlan are supported, to support type vlan:
+# 3. For F1 split (CU-DU) you can use just one dedicated F1 interface or Kubernetes default (eth0)
+# 4. Physical du with Ethernet-based USRP/RRU:
+#    - Requires ruInterface for RU connection.
+# 5. There can be only one entry of defaultRoute
+# 6. Only Interface type macvlan and vlan are supported, to support type vlan:
 #    - change to type vlan
-#    - add vlan 
+#    - add vlan
 #    - add gateway (optional)
 #
 # Note:  

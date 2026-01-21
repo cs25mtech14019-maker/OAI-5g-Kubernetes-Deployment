@@ -50,6 +50,7 @@ spec:
       imagePullSecrets:
         {{ toYaml .Values.imagePullSecrets | indent 8 }}
     {{- end }}
+    {{- if and (hasKey .Values "config") (hasKey .Values.config "imsHost") }}
       initContainers:
         - name: config-patcher
           image: docker.io/mikefarah/yq:4.47.2
@@ -92,6 +93,7 @@ spec:
             limits:
               memory: 50Mi
               cpu: 1m
+    {{- end }}
     {{- if .Values.global }}{{ if .Values.global.waitForNRF }}
         - name: init
           image: docker.io/oaisoftwarealliance/oai-tcpdump-init:alpine-3.20
