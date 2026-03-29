@@ -126,6 +126,7 @@ imagePullSecrets:
 | **multus.interfaces[].type** | String | macvlan, vlan |
 | **multus.interfaces[].netmask** | CIDR mask | Interface netmask |
 | **multus.interfaces[].defaultRoute** | IPv4 | Default route (optional) |
+| **multus.interfaces[].routes** | list [{}] | Routes to a subnet ex [{'dst': '','gw': ''}] (optional) |
 | **multus.interfaces[].gateway** | IPv4 | Gateway for interface (optional) |
 | **multus.interfaces[].mtu** | Integer | MTU for interface (optional) |
 | **multus.interfaces[].enabled** | `true` / `false` | Enable or disable interface |
@@ -133,6 +134,7 @@ imagePullSecrets:
 > 💡 **Tip:**  
 > If you do not have a gateway for Multus interfaces, leave `gateway` and `defaultRoute` empty.  
 > Incorrect gateway configuration can break pod networking and DNS resolution.
+> For DHCP addresses you need to the CNI plugin which provides DHCP addresses
 
 > ⚙️ **Usage Modes:**
 > - **RF-SIM Mode:** only F1 interface needed (can reuse `eth0`)  

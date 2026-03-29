@@ -68,6 +68,7 @@ multus:
       type: macvlan
       mode: "bridge"
 
+
 ## If you want to change more configuration parameters then you should mount the config file  
 # in templates/configmap.yaml
 # Example config files --> https://gitlab.eurecom.fr/oai/openairinterface5g/-/tree/develop/targets/PROJECTS/GENERIC-NR-5GC/CONF 
@@ -106,6 +107,7 @@ securityContext:
  capabilities:
     add:
      - SYS_NICE
+     - IPC_LOCK
     drop:
      - ALL
 

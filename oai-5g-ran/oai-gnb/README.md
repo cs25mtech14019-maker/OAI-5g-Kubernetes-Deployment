@@ -17,17 +17,17 @@ The chart supports both **RF-Simulated** and **physical (USRP-based)** deploymen
   2. **Ethernet-based USRP/RRU** — using `ruInterface`.
   3. **USB-connected USRP (e.g. B210)** — requires host USB pass through.
 
-- Multus-based interfaces inside the pod use **`macvlan`** mode by default.  
+- Multus-based interfaces inside the pod use **`macvlan`** mode by default.
   If your environment does **not** allow `macvlan`, modify the Multus network definitions accordingly.
 
-- The chart has minimal hardware requirements for RFSim-gNB:  
+- The chart has minimal hardware requirements for RFSim-gNB:
   **2 vCPUs** and **2 GiB RAM**.
 
 ---
 
 ## 🧩 Overview
 
-The [OAI-gNB](https://gitlab.eurecom.fr/oai/openairinterface5g/-/tree/develop) implements 5G NR base station functions per **3GPP Release 16**.  
+The [OAI-gNB](https://gitlab.eurecom.fr/oai/openairinterface5g/-/tree/develop) implements 5G NR base station functions per **3GPP Release 16**.
 The same code base supports **gNB**, **CU/DU splits**, and **NR-UE**.
 
 More information:
@@ -48,10 +48,10 @@ Our [Jenkins Platform](https://jenkins-oai.eurecom.fr/view/RAN/) publishes new u
 | [`oaisoftwarealliance/oai-nr-cuup`](https://hub.docker.com/r/oaisoftwarealliance/oai-nr-cuup) | CU-UP component |
 
 Tags available:
-- `develop` → latest development image  
+- `develop` → latest development image
 - `YYYY.wNN` → weekly tagged build (e.g., `2025.w44`)
 
-> Only **Ubuntu 24.04** images are published.  
+> Only **Ubuntu 24.04** images are published.
 > For **Red Hat/UBI** systems, build locally following [this guide](../../../openshift/README.md).
 
 ---
@@ -122,19 +122,20 @@ Multus enables static IP assignments for N2/N3/RU interfaces.
 | **multus.interfaces[].ipAdd** | IPv4 | Static IP address |
 | **multus.interfaces[].netmask** | String | Network mask |
 | **multus.interfaces[].gateway** | IPv4 (optional) | Interface gateway |
+| **multus.interfaces[].routes** | list [{}] | Routes to a subnet ex [{'dst': '','gw': ''}] (optional) |
 | **multus.interfaces[].defaultRoute** | IPv4 (optional) | Default route in container |
 | **multus.interfaces[].mtu** | Integer (optional) | MTU size |
 | **multus.interfaces[].enabled** | `true` / `false` | Enable or disable the interface |
 
-> 💡 **Tip:**  
-> If you do not have a gateway for Multus interfaces, leave `gateway` and `defaultRoute` empty.  
+> 💡 **Tip:**
+> If you do not have a gateway for Multus interfaces, leave `gateway` and `defaultRoute` empty.
 > Incorrect gateway configuration can break pod networking and DNS resolution.
-
+> For DHCP addresses you need to the CNI plugin which provides DHCP addresses
 ---
 
 ### ⚙️ gNB Configuration
 
-The main runtime configuration is mounted through `config.yaml`.  
+The main runtime configuration is mounted through `config.yaml`.
 You can adapt it by editing `config.yaml` or override certain parameters in the `config` section of `values.yaml`.
 
 | Parameter | Example | Description |
