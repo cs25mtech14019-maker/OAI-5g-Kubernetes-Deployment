@@ -232,7 +232,7 @@ oai-smf:
     sharedvolume: false
 # if you don't want to use ims then just comment the config section
   config:
-    imsHost: ims
+    imsHost: "127.0.0.1"
   start:
     smf: true #If false the network function container will run in sleep mode for manually testing
     tcpdump: false

@@ -63,7 +63,7 @@ multus:
       mode: "bridge"
 
 config:
-  imsHost: ims
+  imsHost: "127.0.0.1"
 
 start:
   smf: true      # If false → NF container sleeps (for manual debugging)
